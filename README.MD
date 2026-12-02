@@ -8,6 +8,19 @@ and felt it was good enough to commit.
 
 ## Building
 
+Requires GTK 4 built for the native macOS backend. If you get GTK from
+MacPorts, note its `gtk4` port defaults to `+x11`, which makes Sepia run
+under XQuartz and crash at startup with `GLXBadContext`. Install the native
+variant instead:
+
+```
+sudo port uninstall gtk4
+sudo port install gtk4 -x11 +quartz
+```
+
+`pkg-config --variable=targets gtk4` should then print `macos`, not `x11`.
+Homebrew's `gtk4` uses the native backend out of the box.
+
 Quick dev iteration (not a real macOS app bundle — no icon, generic
 app-menu name, and things like QuickLook thumbnail generation run slow
 since the binary is unsigned and bundle-less):
